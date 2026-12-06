@@ -280,7 +280,7 @@ noscript p{background:#1a1a1a;padding:12px 16px}
   <div class="wrap">
     <p class="eyebrow">Five experiences</p>
     <h2 id="h-exp" class="glitch">Notice. Then remove the barrier.</h2>
-    <p>Each experience has a small task. Press <strong>Barrier on</strong> to try it, then <strong>Barrier removed</strong> to see the same thing designed well. <strong>Turn off this effect</strong> returns it to normal at any time. Nothing here flashes, traps your keyboard or blocks the rest of the page.</p>
+    <p>Each experience has a small task. Each one starts with the barrier <strong>on</strong>. Press <strong>Barrier removed</strong> to see the same thing designed well. <strong>Turn off this effect</strong> returns it to normal at any time, and “Turn off all effects” in the header does it for the whole page. Nothing here flashes, traps your keyboard or blocks the rest of the page.</p>
     <div class="prog">
       <p id="progTxt" role="status" style="margin:0;font-weight:800">0 of 5 tasks completed</p>
       <ol class="pips" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
@@ -793,6 +793,9 @@ document.querySelectorAll('input[name=pledge]').forEach(function(r){
     if(si>=lis.length){si=0;done('sr');}
   });
 })();
+
+/* effects start ON automatically (unless the visitor's device asks for reduced motion); each can be turned off */
+if(!rm){Object.keys(exps).forEach(function(k){exps[k].set('on');});}
 })();
 </script>
 </body>
