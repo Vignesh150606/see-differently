@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See It Differently · 3 December, International Day of Persons with Disabilities</title>
+<meta name="description" content="Five short, optional experiences that show how everyday design creates or removes barriers. For students and the public. Educational awareness only.">
+<meta name="theme-color" content="#0a0a0a">
+<style>
+:root{--bg:#0a0a0a;--fg:#fff;--mut:#d6d6d6;--acc:#d4ff00;--line:#3d3d3d;--ink:#0a0a0a;--r:14px;
+--f:"Helvetica Neue",Helvetica,Arial,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+@media(min-width:760px){html{scroll-padding-top:84px}}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.125rem/1.65 var(--f);overflow-wrap:break-word}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+a{color:var(--acc);text-underline-offset:.2em;text-decoration-thickness:2px}
+a:hover{text-decoration-thickness:4px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;box-shadow:0 0 0 3px #000}
+.skip{position:absolute;left:12px;top:-120px;background:var(--acc);color:#000;padding:12px 18px;font-weight:800;z-index:100;border-radius:8px}
+.skip:focus{top:12px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3,h4{font-family:var(--f);line-height:1.08;margin:0 0 .5em;letter-spacing:-.02em}
+h1{font-weight:900;font-size:clamp(2.6rem,11vw,6.2rem)}
+h2{font-weight:900;font-size:clamp(2rem,7vw,3.4rem)}
+h3{font-weight:800;font-size:clamp(1.45rem,4.6vw,2rem)}
+h4{font-weight:800;font-size:1.15rem;letter-spacing:0}
+p{margin:0 0 1em;max-width:68ch}
+ul,ol{padding-left:1.2em;margin:0 0 1em}
+li{margin:.3em 0}
+section{padding:56px 0;border-top:2px solid var(--line)}
+.eyebrow{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.9rem;color:var(--acc);margin-bottom:.8em}
+.tag{font-size:.8em;font-weight:800;padding:0 .25em;white-space:nowrap}
+/* header */
+.top{background:var(--bg);border-bottom:2px solid var(--line)}
+@media(min-width:760px){.top{position:sticky;top:0;z-index:50}}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-top:8px;padding-bottom:8px}
+.brand{font-weight:900;font-size:1.15rem;color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.top nav{flex:1 1 auto}
+.top nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 6px;margin:0;padding:0}
+.top nav li{margin:0}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:#fff;font-weight:700;font-size:1rem;text-decoration:none;border-bottom:3px solid transparent}
+.top nav a:hover{border-color:var(--acc)}
+/* buttons */
+.btn{flex:none;max-width:100%;min-height:44px;min-width:44px;padding:8px 18px;font:800 1rem/1.2 var(--f);border:3px solid var(--acc);background:transparent;color:var(--acc);border-radius:999px;cursor:pointer}
+.btn:hover{background:#222}
+.btn[aria-pressed=true]{background:var(--acc);color:#000}
+.btn.ghost{border-color:#fff;color:#fff}
+.btn.solid{background:var(--acc);color:#000}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+/* hero */
+.hero{padding:44px 0 56px;border-top:0}
+.hero-grid{display:grid;gap:28px}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.35fr .65fr;align-items:center}}
+.lede{font-size:clamp(1.2rem,3.6vw,1.55rem);line-height:1.45;max-width:30em;color:#fff}
+.who{color:var(--mut)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero-art{width:100%;max-width:360px;justify-self:center}
+.hero-art rect{transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.hero-art:not(.resolved) .b1{transform:translateX(-26px)}
+.hero-art:not(.resolved) .b2{transform:translateX(34px)}
+.hero-art:not(.resolved) .b3{transform:translateX(-12px)}
+.hero-art:not(.resolved) .b4{transform:translateX(40px)}
+.hero-art:not(.resolved) .b5{transform:translateX(-30px)}
+.note{border-left:6px solid var(--acc);padding:6px 0 6px 16px;color:#fff;max-width:68ch}
+/* glitch → clarity */
+@keyframes resolve{
+0%{text-shadow:-.07em 0 var(--acc),.07em 0 #8a8a8a;transform:translateX(-.05em) skewX(-9deg);letter-spacing:.05em;filter:blur(1.5px)}
+45%{text-shadow:.04em .02em var(--acc),-.04em -.02em #8a8a8a;transform:translateX(.03em) skewX(4deg);filter:blur(.6px)}
+100%{text-shadow:none;transform:none;letter-spacing:inherit;filter:none}}
+.glitch.run{animation:resolve 1.3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes snap{from{transform:translateX(-10px) skewX(-3deg)}to{transform:none}}
+.no-fx *,.no-fx *::before,.no-fx *::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* cards & grids */
+.grid{display:grid;gap:18px}
+@media(min-width:760px){.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2{grid-template-columns:repeat(2,1fr)}}
+.card{border:2px solid var(--line);border-radius:var(--r);padding:20px;background:#111}
+.card h3,.card h4{margin-bottom:.4em}
+.card p:last-child{margin-bottom:0}
+/* progress */
+.prog{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 8px}
+.pips{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+.pips li{margin:0;width:22px;height:22px;border-radius:50%;border:3px solid #fff}
+.pips li.on{background:var(--acc);border-color:var(--acc)}
+#finale{border:3px solid var(--acc);border-radius:var(--r);padding:22px;margin-top:28px}
+/* experiences */
+.exp{border:2px solid var(--line);border-radius:20px;padding:20px;margin:32px 0;background:#0f0f0f}
+@media(min-width:760px){.exp{padding:32px}}
+.exp-h{display:flex;gap:16px;align-items:flex-start}
+.num{font-weight:900;font-size:clamp(2.4rem,9vw,4.4rem);line-height:.9;color:var(--acc);margin:0}
+.sub{color:var(--mut);margin-bottom:0}
+.task{background:#1a1a1a;border-radius:var(--r);padding:14px 18px;margin:18px 0}
+.task p{margin:0}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.status{color:var(--mut);font-weight:700}
+.extra{display:flex;flex-wrap:wrap;gap:12px 28px;margin:10px 0 16px;align-items:flex-end}
+.extra[hidden]{display:none}
+.extra label{display:block;font-weight:700;font-size:1rem}
+.extra input[type=range]{width:min(100%,260px);height:44px;accent-color:var(--acc)}
+.extra select{min-height:44px;font:700 1rem var(--f);padding:6px 10px;border-radius:8px;border:3px solid #fff;background:#000;color:#fff;max-width:100%}
+.extra .chk{display:flex;align-items:center;gap:10px;min-height:44px}
+.extra .chk input{width:24px;height:24px;accent-color:var(--acc)}
+.stage{background:#fff;color:#0a0a0a;border-radius:var(--r);padding:18px;position:relative;overflow:hidden;margin:12px 0}
+.stage a{color:#0033cc}
+.mock-label{font-size:.85rem;font-weight:700;color:#444;margin-bottom:.6em}
+.exp[data-s=on] .stage{box-shadow:-7px 0 0 var(--acc),7px 0 0 #8a8a8a}
+.exp[data-s=fixed] .stage{box-shadow:0 0 0 4px var(--acc);animation:snap .5s cubic-bezier(.2,.8,.2,1)}
+.answers{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.stage .btn{border-color:#0a0a0a;color:#0a0a0a;background:#fff}
+.stage .btn:hover{background:#0a0a0a;color:#fff}
+.fb{font-weight:800;min-height:1.6em;margin:.4em 0 0}
+.stage .fb{color:#0a0a0a}
+.fix{margin-top:18px;border-top:2px dashed var(--line);padding-top:14px}
+.exp[data-s=fixed] .fix{border-top-color:var(--acc)}
+.exp[data-s=fixed] .fix h4::before{content:"✓ ";color:var(--acc)}
+/* 1 low vision */
+#lvCard{padding:6px;transition:filter .4s}
+#lvCard table{width:100%;border-collapse:collapse;font-size:1rem}
+#lvCard caption{text-align:left;font-weight:700;padding-bottom:6px}
+#lvCard th,#lvCard td{text-align:left;padding:8px 6px;border-bottom:1px solid #bbb}
+.exp[data-s=on] #lvCard{filter:blur(var(--blur,2.5px)) contrast(var(--con,.55));font-size:.8rem;color:#777;background:#ddd}
+.exp[data-s=on] #lvCard table{font-size:.8rem}
+.exp[data-s=fixed] #lvCard table{font-size:1.3rem;font-weight:700;color:#000}
+.exp[data-s=fixed] #lvCard th{background:#000;color:#fff}
+.exp[data-s=fixed] #lvCard td,.exp[data-s=fixed] #lvCard th{padding:12px 8px;border-bottom:3px solid #000}
+/* 2 colour */
+#cvWrap svg{width:100%;height:auto;max-width:520px;display:block;margin:0 auto}
+.ln{fill:none;stroke-width:9;stroke-linecap:butt;stroke-linejoin:round}
+.aid{display:none}
+.exp[data-s=fixed] .aid{display:inline}
+.exp[data-s=fixed] .lnB{stroke-dasharray:14 8}
+.exp[data-s=fixed] .lnC{stroke-dasharray:2 9;stroke-linecap:round}
+.exp[data-s=fixed] .lnD{stroke-dasharray:22 6 4 6}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 10px;border:3px solid #0a0a0a;border-radius:999px;background:#fff;color:#0a0a0a;font:800 1rem var(--f);cursor:pointer}
+.chip:hover{background:#eee}
+#cvWrap .chip svg{width:44px;height:12px;margin:0;display:block;flex:none}
+.chip .t{display:none}
+.exp[data-s=fixed] .chip .t{display:inline}
+.cvf-note{font-size:.9rem;color:var(--mut)}
+/* 3 keyboard */
+.kb-fields{display:flex;flex-direction:column;gap:14px;max-width:420px}
+.kb-fields label{font-weight:700;display:block;margin-bottom:4px}
+.kb-fields input[type=text],.kb-fields input[type=email],.kb-fields select{width:100%;min-height:44px;font:1rem var(--f);padding:8px 10px;border:2px solid #0a0a0a;border-radius:8px;background:#fff;color:#0a0a0a}
+.kb-fields .chk{display:flex;align-items:center;gap:10px;min-height:44px}
+.kb-fields .chk input{width:24px;height:24px;flex:none}
+.exp[data-s=on] .f1{order:3}.exp[data-s=on] .f2{order:5}.exp[data-s=on] .f3{order:1}.exp[data-s=on] .f4{order:4}.exp[data-s=on] .f5{order:2}
+.exp[data-s=on] #kbStage :focus,.exp[data-s=on] #kbStage :focus-visible{outline:none;box-shadow:none}
+.exp[data-s=fixed] #kbStage :focus-visible{outline:5px solid #0a0a0a;outline-offset:3px;box-shadow:0 0 0 8px var(--acc)}
+.blocker{position:absolute;inset:0;background:rgba(10,10,10,.12);cursor:not-allowed;display:flex;align-items:flex-end;justify-content:center;padding:10px;z-index:5}
+.blocker[hidden]{display:none}
+.blocker span{background:#0a0a0a;color:#fff;font-weight:800;padding:8px 14px;border-radius:999px;font-size:.95rem;text-align:center}
+.needs-kb{display:inline-block;background:#1a1a1a;border-radius:8px;padding:2px 10px;font-weight:700;font-size:.95rem}
+/* 4 tremor */
+.arena{position:relative;height:210px;background:#f1f1f1;border:2px solid #0a0a0a;border-radius:var(--r);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.exp[data-s=on] .arena,.exp[data-s=fixed] .arena{cursor:none}
+.tgt{position:absolute;top:50%;margin-top:-11px;width:22px;height:22px;min-height:0;min-width:0;padding:0;border:2px solid #0a0a0a;background:#fff;color:#0a0a0a;font:900 .8rem/1 var(--f);border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#trSave{left:calc(50% - 15px)}
+#trCancel{left:calc(50% + 7px)}
+.exp[data-s=fixed] .tgt{width:68px;height:68px;margin-top:-34px;font-size:1.5rem;border-radius:14px}
+.exp[data-s=fixed] #trSave{left:calc(50% - 92px);background:var(--acc)}
+.exp[data-s=fixed] #trCancel{left:calc(50% + 24px)}
+.wob{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:4px solid #0a0a0a;border-radius:50%;background:rgba(212,255,0,.75);pointer-events:none;z-index:4}
+.wob[hidden]{display:none}
+.score{font-weight:800;margin:.6em 0 0;color:#0a0a0a}
+/* 5 reading order */
+.srwrap{display:grid;gap:16px}
+@media(min-width:860px){.srwrap{grid-template-columns:1fr 1fr}}
+#srMock{display:flex;flex-direction:column;gap:12px}
+#srMock>*{border-radius:8px;padding:6px 8px;margin:0}
+#srMock .on-step,#srList li.on-step{outline:4px solid #0a0a0a;background:var(--acc)}
+.mk-h{font-size:1.5rem;font-weight:900}
+.mk-link{color:#0033cc;text-decoration:underline}
+.mk-btn{display:inline-block;background:#0a0a0a;color:#fff;font-weight:800;padding:10px 16px;border-radius:999px}
+#srMock svg{max-width:100%;height:auto}
+.srpanel{background:#0a0a0a;color:#fff;border-radius:var(--r);padding:16px}
+.srpanel .btn{border-color:var(--acc);color:var(--acc);background:transparent}
+.srpanel .btn:hover{background:#222;color:var(--acc)}
+#srList{padding-left:1.4em}
+#srList li{padding:4px 8px;border-radius:6px}
+#srList li.on-step{color:#000}
+#srStat{font-weight:800;color:var(--acc)}
+/* language */
+.pairs{list-style:none;padding:0;display:grid;gap:14px}
+.pairs li{display:grid;gap:0;margin:0;border:2px solid var(--line);border-radius:var(--r);overflow:hidden}
+@media(min-width:760px){.pairs li{grid-template-columns:1fr 1.4fr}}
+.pairs .dont,.pairs .do{padding:14px 18px}
+.pairs .dont{background:#1c1c1c;color:#e6e6e6}
+.pairs .do{background:#000}
+.pairs b{display:block;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.pairs .do b{color:var(--acc)}
+.pairs small{display:block;color:var(--mut);margin-top:4px;font-size:.95rem}
+/* actions */
+.act h3{font-size:1.35rem}
+.pledge fieldset{border:2px solid var(--line);border-radius:var(--r);padding:14px 18px;margin:0 0 14px}
+.pledge legend{font-weight:800;padding:0 8px}
+.pledge label{display:flex;align-items:center;gap:12px;min-height:44px}
+.pledge input{width:24px;height:24px;accent-color:var(--acc);flex:none}
+#pledgeOut{font-size:1.35rem;font-weight:800;border:3px solid var(--acc);border-radius:var(--r);padding:16px;max-width:none}
+/* glossary & sources */
+dl{margin:0}
+dt{font-weight:800;color:var(--acc);margin-top:1em}
+dd{margin:.2em 0 0;max-width:68ch}
+.src li{margin:.7em 0;word-break:break-word}
+footer{border-top:2px solid var(--line);padding:36px 0 56px;color:var(--mut)}
+footer p{max-width:70ch}
+footer strong{color:#fff}
+noscript p{background:#1a1a1a;padding:12px 16px}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<filter id="f-protan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter>
+<filter id="f-deutan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+<filter id="f-tritan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
+</svg>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top">See It Differently</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#experiences">Experiences</a></li>
+        <li><a href="#language">Language</a></li>
+        <li><a href="#actions">Actions</a></li>
+        <li><a href="#rights">Rights in India</a></li>
+        <li><a href="#glossary">Glossary</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+    <button class="btn ghost" id="fxAll" type="button">Turn off all effects</button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">3 December · International Day of Persons with Disabilities <a class="tag" href="#s1" aria-label="Source 1">[S1]</a></p>
+      <h1 id="h-hero" class="glitch">See it <em>differently.</em></h1>
+      <p class="lede">Doors, forms, maps, timetables and web pages are all designed. When a design leaves someone out, the barrier is in the design, not in the person. Try five short experiences, then take one everyday action.</p>
+      <p class="who"><strong>Who it is for:</strong> students and the general public, especially anyone who builds, organises or shares things. Made for the Youth Red Cross Awareness Calendar (SSN YRC).</p>
+      <div class="cta">
+        <a class="btn solid" href="#experiences">Start the experiences</a>
+        <a class="btn ghost" href="#actions">Jump to what you can do</a>
+      </div>
+      <p class="note"><strong>Please note:</strong> these simulations show <em>barriers</em>. They do not show the lived experience of disability, and a few minutes of trying does not make anyone an expert. Every simulation is optional and has a “Turn off this effect” button.</p>
+    </div>
+    <svg class="hero-art" id="heroArt" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+      <rect class="b1" x="30" y="24" width="220" height="22" fill="#fff"/>
+      <rect class="b2" x="30" y="62" width="260" height="22" fill="#8a8a8a"/>
+      <rect class="b3" x="30" y="100" width="180" height="22" fill="#fff"/>
+      <rect class="b4" x="30" y="138" width="240" height="22" fill="#d4ff00"/>
+      <rect class="b5" x="30" y="176" width="140" height="22" fill="#fff"/>
+    </svg>
+  </div>
+</section>
+
+<section aria-labelledby="h-frame">
+  <div class="wrap">
+    <p class="eyebrow">The idea</p>
+    <h2 id="h-frame" class="glitch">The barrier is in the environment.</h2>
+    <div class="grid c3">
+      <div class="card"><h3>Designed, so redesignable</h3>
+        <p>International human rights law describes disability as arising from the interaction between a person’s impairment and barriers in attitudes and surroundings <a class="tag" href="#s2" aria-label="Source 2">[S2]</a>. Change the barrier and the exclusion changes.</p></div>
+      <div class="card"><h3>Ask, don’t assume</h3>
+        <p>People know their own access needs best. Use the words a person uses for themselves, and offer support only when it is wanted. See the language guide below <a class="tag" href="#s7" aria-label="Source 7">[S7]</a>.</p></div>
+      <div class="card"><h3>About the day</h3>
+        <p>The United Nations General Assembly set 3 December as an annual observance in 1992 and renamed it the International Day of Persons with Disabilities in 2008 <a class="tag" href="#s1" aria-label="Source 1">[S1]</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="experiences" aria-labelledby="h-exp">
+  <div class="wrap">
+    <p class="eyebrow">Five experiences</p>
+    <h2 id="h-exp" class="glitch">Notice. Then remove the barrier.</h2>
+    <p>Each experience has a small task. Press <strong>Barrier on</strong> to try it, then <strong>Barrier removed</strong> to see the same thing designed well. <strong>Turn off this effect</strong> returns it to normal at any time. Nothing here flashes, traps your keyboard or blocks the rest of the page.</p>
+    <div class="prog">
+      <p id="progTxt" role="status" style="margin:0;font-weight:800">0 of 5 tasks completed</p>
+      <ol class="pips" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+    </div>
+
+    <!-- 1 LOW VISION -->
+    <article class="exp" id="exp1" data-exp="lowvision" aria-labelledby="h-e1">
+      <header class="exp-h"><p class="num" aria-hidden="true">01</p>
+        <div><h3 id="h-e1" class="glitch">Low vision: the bus timetable</h3><p class="sub">Barrier: small, blurry, low-contrast text.</p></div></header>
+      <div class="task"><p><strong>Task:</strong> find when the route 42 bus to Central Market leaves.</p></div>
+      <div class="ctrls" role="group" aria-label="Controls for experience 1">
+        <button class="btn" type="button" data-state="on" aria-pressed="false">Barrier on</button>
+        <button class="btn" type="button" data-state="fixed" aria-pressed="false">Barrier removed</button>
+        <button class="btn ghost" type="button" data-state="off">Turn off this effect</button>
+        <span class="status" role="status"></span>
+      </div>
+      <div class="extra" id="lvExtra" hidden>
+        <div><label for="lvBlur">Blur: <output id="lvBlurO">2.5</output> px</label><input id="lvBlur" type="range" min="0" max="6" step="0.5" value="2.5"></div>
+        <div><label for="lvCon">Contrast: <output id="lvConO">55</output>%</label><input id="lvCon" type="range" min="25" max="100" step="5" value="55"></div>
+      </div>
+      <div class="stage">
+        <p class="mock-label">Mock timetable, invented for this exercise</p>
+        <div id="lvCard">
+          <table>
+            <caption>Stop 12, weekday departures</caption>
+            <thead><tr><th scope="col">Route</th><th scope="col">To</th><th scope="col">Departs</th></tr></thead>
+            <tbody>
+              <tr><td>17</td><td>Lake Road</td><td>10:15</td></tr>
+              <tr><td>42</td><td>Central Market</td><td>10:45</td></tr>
+              <tr><td>42A</td><td>Central Market (express)</td><td>10:50</td></tr>
+              <tr><td>9</td><td>College Gate</td><td>11:05</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="answers" role="group" aria-label="Route 42 to Central Market departs at">
+          <button class="btn" type="button" data-ans="10:15">10:15</button>
+          <button class="btn" type="button" data-ans="10:45">10:45</button>
+          <button class="btn" type="button" data-ans="10:50">10:50</button>
+        </div>
+        <p class="fb" id="lvFb" role="status"></p>
+      </div>
+      <div class="fix"><h4>What removes this barrier</h4>
+        <ul>
+          <li>Strong contrast: WCAG asks for at least 4.5:1 for normal text <a class="tag" href="#s4" aria-label="Source 4">[S4]</a>.</li>
+          <li>Larger text that scales when people zoom, set in real text and not in an image.</li>
+          <li>Clear row separators and a simple layout. This also helps in bright sunlight or a moving bus.</li>
+        </ul></div>
+    </article>
+
+    <!-- 2 COLOUR -->
+    <article class="exp" id="exp2" data-exp="colour" aria-labelledby="h-e2">
+      <header class="exp-h"><p class="num" aria-hidden="true">02</p>
+        <div><h3 id="h-e2" class="glitch">Colour vision: the route map</h3><p class="sub">Barrier: information carried by colour alone.</p></div></header>
+      <div class="task"><p><strong>Task:</strong> a notice says “Take the red line.” Press the chip for the red line.</p></div>
+      <div class="ctrls" role="group" aria-label="Controls for experience 2">
+        <button class="btn" type="button" data-state="on" aria-pressed="false">Barrier on</button>
+        <button class="btn" type="button" data-state="fixed" aria-pressed="false">Barrier removed</button>
+        <button class="btn ghost" type="button" data-state="off">Turn off this effect</button>
+        <span class="status" role="status"></span>
+      </div>
+      <div class="extra" id="cvExtra" hidden>
+        <div><label for="cvSel">Simulate</label>
+          <select id="cvSel"><option value="">Typical colour vision</option><option value="protan">Protanopia (red-blind)</option><option value="deutan" selected>Deuteranopia (green-blind)</option><option value="tritan">Tritanopia (blue-blind)</option></select></div>
+        <p class="cvf-note" style="margin:0">An approximation. Real colour vision varies from person to person.</p>
+      </div>
+      <div class="stage">
+        <p class="mock-label">Mock transit map, invented for this exercise</p>
+        <div id="cvWrap">
+          <svg viewBox="0 0 360 240" role="img" aria-label="Transit map with four coloured lines: A red, B green, C orange, D blue.">
+            <path class="ln lnA" stroke="#d62828" d="M20 45H150L210 105H340"/>
+            <path class="ln lnB" stroke="#2a9d3f" d="M20 195H150L210 135H340"/>
+            <path class="ln lnC" stroke="#e68a00" d="M90 15V120H210L270 180V228"/>
+            <path class="ln lnD" stroke="#1d4ed8" d="M340 20H280L240 60V180L280 222H340"/>
+            <g fill="#fff" stroke="#0a0a0a" stroke-width="3"><circle cx="150" cy="45" r="7"/><circle cx="210" cy="120" r="7"/><circle cx="150" cy="195" r="7"/><circle cx="240" cy="105" r="7"/><circle cx="240" cy="135" r="7"/><circle cx="90" cy="70" r="7"/></g>
+            <g class="aid" font-family="Arial,sans-serif" font-weight="800" font-size="13" fill="#0a0a0a">
+              <g><rect x="24" y="22" width="62" height="18" rx="4" fill="#fff" stroke="#0a0a0a" stroke-width="2"/><text x="30" y="36">A Red</text></g>
+              <g><rect x="24" y="200" width="74" height="18" rx="4" fill="#fff" stroke="#0a0a0a" stroke-width="2"/><text x="30" y="214">B Green</text></g>
+              <g><rect x="98" y="46" width="86" height="18" rx="4" fill="#fff" stroke="#0a0a0a" stroke-width="2" transform="translate(-6 -2)"/><text x="98" y="60">C Orange</text></g>
+              <g><rect x="285" y="28" width="62" height="18" rx="4" fill="#fff" stroke="#0a0a0a" stroke-width="2"/><text x="291" y="42">D Blue</text></g>
+            </g>
+          </svg>
+          <div class="legend" role="group" aria-label="Choose the red line">
+            <button class="chip" type="button" data-ans="A"><svg viewBox="0 0 44 12" aria-hidden="true"><path class="ln lnA" stroke="#d62828" d="M2 6H42"/></svg><span class="vh">Line A, red</span><span class="t" aria-hidden="true">A Red</span></button>
+            <button class="chip" type="button" data-ans="B"><svg viewBox="0 0 44 12" aria-hidden="true"><path class="ln lnB" stroke="#2a9d3f" d="M2 6H42"/></svg><span class="vh">Line B, green</span><span class="t" aria-hidden="true">B Green</span></button>
+            <button class="chip" type="button" data-ans="C"><svg viewBox="0 0 44 12" aria-hidden="true"><path class="ln lnC" stroke="#e68a00" d="M2 6H42"/></svg><span class="vh">Line C, orange</span><span class="t" aria-hidden="true">C Orange</span></button>
+            <button class="chip" type="button" data-ans="D"><svg viewBox="0 0 44 12" aria-hidden="true"><path class="ln lnD" stroke="#1d4ed8" d="M2 6H42"/></svg><span class="vh">Line D, blue</span><span class="t" aria-hidden="true">D Blue</span></button>
+          </div>
+        </div>
+        <p class="fb" id="cvFb" role="status"></p>
+      </div>
+      <div class="fix"><h4>What removes this barrier</h4>
+        <ul>
+          <li>Never use colour as the only signal: add text labels, patterns or shapes <a class="tag" href="#s4" aria-label="Source 4">[S4]</a>.</li>
+          <li>Pick colours that differ in lightness, not only in hue.</li>
+          <li>Keep the colour simulation switched on while you check, so you can test your own designs.</li>
+        </ul></div>
+    </article>
+
+    <!-- 3 KEYBOARD -->
+    <article class="exp" id="exp3" data-exp="keyboard" aria-labelledby="h-e3">
+      <header class="exp-h"><p class="num" aria-hidden="true">03</p>
+        <div><h3 id="h-e3" class="glitch">Keyboard only: the sign-up form</h3><p class="sub">Barrier: confusing focus order and no visible focus. <span class="needs-kb">Needs a physical keyboard</span></p></div></header>
+      <div class="task"><p><strong>Task:</strong> complete and submit the form using only Tab, Shift+Tab, Space and Enter. With the barrier on, the mouse is blocked by an overlay.</p></div>
+      <div class="ctrls" role="group" aria-label="Controls for experience 3">
+        <button class="btn" type="button" data-state="on" aria-pressed="false">Barrier on</button>
+        <button class="btn" type="button" data-state="fixed" aria-pressed="false">Barrier removed</button>
+        <button class="btn ghost" type="button" data-state="off">Turn off this effect</button>
+        <span class="status" role="status"></span>
+      </div>
+      <div class="extra" id="kbExtra" hidden>
+        <label class="chk" for="kbBlockChk"><input type="checkbox" id="kbBlockChk" checked> Block the mouse (keyboard-only practice)</label>
+      </div>
+      <div class="stage" id="kbStage">
+        <p class="mock-label">Practice form. Nothing is sent or stored.</p>
+        <form id="kbForm" novalidate>
+          <div class="kb-fields">
+            <div class="f f1"><label for="kbName">Full name</label><input id="kbName" type="text" autocomplete="off"></div>
+            <div class="f f2"><label for="kbMail">Email</label><input id="kbMail" type="email" autocomplete="off"></div>
+            <div class="f f3"><label for="kbYear">Year of study</label><select id="kbYear"><option value="">Choose a year</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+            <div class="f f4"><label class="chk" for="kbOk"><input id="kbOk" type="checkbox"> I agree to receive event updates</label></div>
+            <div class="f f5"><button class="btn" type="submit">Sign up</button></div>
+          </div>
+          <p class="fb" id="kbFb" role="status"></p>
+        </form>
+        <div class="blocker" id="kbBlock" hidden aria-hidden="true"><span>Mouse blocked. Use Tab, Shift+Tab and Enter.</span></div>
+      </div>
+      <div class="fix"><h4>What removes this barrier</h4>
+        <ul>
+          <li>Focus order that follows the visual order <a class="tag" href="#s4" aria-label="Source 4">[S4]</a>.</li>
+          <li>A clearly visible focus indicator. Never remove the outline without replacing it.</li>
+          <li>Every action reachable and operable from the keyboard.</li>
+        </ul></div>
+    </article>
+
+    <!-- 4 TREMOR -->
+    <article class="exp" id="exp4" data-exp="tremor" aria-labelledby="h-e4">
+      <header class="exp-h"><p class="num" aria-hidden="true">04</p>
+        <div><h3 id="h-e4" class="glitch">Hand tremor: the tiny buttons</h3><p class="sub">Barrier: targets that demand precise pointing.</p></div></header>
+      <div class="task"><p><strong>Task:</strong> press the ✓ (Save) button 3 times without hitting ✕ (Cancel). The effect is a simulation: your pointer is nudged by a random wobble inside the grey box.</p></div>
+      <div class="ctrls" role="group" aria-label="Controls for experience 4">
+        <button class="btn" type="button" data-state="on" aria-pressed="false">Barrier on</button>
+        <button class="btn" type="button" data-state="fixed" aria-pressed="false">Barrier removed</button>
+        <button class="btn ghost" type="button" data-state="off">Turn off this effect</button>
+        <span class="status" role="status"></span>
+      </div>
+      <div class="stage">
+        <p class="mock-label">Mock “Save changes?” panel. Keyboard users can Tab to the buttons and press Enter.</p>
+        <div class="arena" id="trArena">
+          <button class="tgt" id="trSave" type="button" aria-label="Save">✓</button>
+          <button class="tgt" id="trCancel" type="button" aria-label="Cancel">✕</button>
+          <div class="wob" id="trGhost" hidden aria-hidden="true"></div>
+        </div>
+        <p class="score" id="trScore" role="status">Saves 0 of 3 · Misses 0</p>
+        <button class="btn" type="button" id="trReset">Reset score</button>
+      </div>
+      <div class="fix"><h4>What removes this barrier</h4>
+        <ul>
+          <li>Large targets with space between them. WCAG sets a minimum of 24 CSS pixels, and bigger is kinder <a class="tag" href="#s4" aria-label="Source 4">[S4]</a>.</li>
+          <li>Tolerant hit areas, and confirmation or undo for risky actions.</li>
+          <li>It also helps on a phone, on a moving bus, or with one hand.</li>
+        </ul></div>
+    </article>
+
+    <!-- 5 SCREEN READER -->
+    <article class="exp" id="exp5" data-exp="reader" aria-labelledby="h-e5">
+      <header class="exp-h"><p class="num" aria-hidden="true">05</p>
+        <div><h3 id="h-e5" class="glitch">Screen reader: the reading order</h3><p class="sub">Barrier: a page that looks right but reads in the wrong order.</p></div></header>
+      <div class="task"><p><strong>Task:</strong> using only the list on the right (what a screen reader would announce, in order), find out what this page is about. Count how many items you hear first. Use “Step through” to go one item at a time.</p></div>
+      <div class="ctrls" role="group" aria-label="Controls for experience 5">
+        <button class="btn" type="button" data-state="on" aria-pressed="false">Barrier on</button>
+        <button class="btn" type="button" data-state="fixed" aria-pressed="false">Barrier removed</button>
+        <button class="btn ghost" type="button" data-state="off">Turn off this effect</button>
+        <span class="status" role="status"></span>
+      </div>
+      <div class="srwrap">
+        <div class="stage"><p class="mock-label">What sighted users see. Mock page, invented for this exercise.</p><div id="srMock" aria-hidden="true"></div></div>
+        <div class="srpanel">
+          <h4>What a screen reader announces</h4>
+          <ol id="srList"><li>Press “Barrier on” or “Barrier removed” to see the announcements.</li></ol>
+          <p id="srStat" role="status"></p>
+          <button class="btn" type="button" id="srStep">Step through</button>
+        </div>
+      </div>
+      <div class="fix"><h4>What removes this barrier</h4>
+        <ul>
+          <li>Source order that matches the visual order, with real headings and landmarks <a class="tag" href="#s4" aria-label="Source 4">[S4]</a>.</li>
+          <li>Text alternatives that give an image’s purpose <a class="tag" href="#s5" aria-label="Source 5">[S5]</a>.</li>
+          <li>Buttons and links whose names make sense out of context (“Register”, not “Click here”).</li>
+        </ul></div>
+    </article>
+
+    <div id="finale" hidden>
+      <h3 class="glitch">You noticed five barriers.</h3>
+      <p>None of them were about the person. Each one was a design choice, and each one could be changed. Now pick one thing you will do.</p>
+      <a class="btn solid" href="#actions">Choose an everyday action</a>
+    </div>
+  </div>
+</section>
+
+<section id="language" aria-labelledby="h-lang">
+  <div class="wrap">
+    <p class="eyebrow">Respectful language</p>
+    <h2 id="h-lang" class="glitch">Words matter. Ask first.</h2>
+    <p>Preferences differ. Some people prefer “person with a disability”, others prefer “disabled person”. When you can, use the words the person uses <a class="tag" href="#s7" aria-label="Source 7">[S7]</a>.</p>
+    <ul class="pairs">
+      <li><div class="dont"><b>✕ Avoid</b>“handicapped”, “crippled”, “special”</div><div class="do"><b>✓ Try</b>“person with a disability” or “disabled person”<small>Euphemisms often sound patronising.</small></div></li>
+      <li><div class="dont"><b>✕ Avoid</b>“wheelchair-bound”, “confined to a wheelchair”</div><div class="do"><b>✓ Try</b>“uses a wheelchair”<small>A wheelchair gives freedom; the steps are the confinement.</small></div></li>
+      <li><div class="dont"><b>✕ Avoid</b>“suffers from”, “victim of”, “afflicted”</div><div class="do"><b>✓ Try</b>“has [condition]” or “lives with [condition]”</div></li>
+      <li><div class="dont"><b>✕ Avoid</b>“the blind”, “the disabled”</div><div class="do"><b>✓ Try</b>“people who are blind”, “disabled people”<small>Name people first; avoid collective labels.</small></div></li>
+      <li><div class="dont"><b>✕ Avoid</b>“normal” or “healthy” as the opposite of disabled</div><div class="do"><b>✓ Try</b>“non-disabled” or “people without disabilities”</div></li>
+      <li><div class="dont"><b>✕ Avoid</b>“handicapped toilet”, “handicapped parking”</div><div class="do"><b>✓ Try</b>“accessible toilet”, “accessible parking”</div></li>
+      <li><div class="dont"><b>✕ Avoid</b>Talking to a companion instead of the person</div><div class="do"><b>✓ Try</b>Speak to the person directly. Ask “Would you like any help?” and accept “no”.</div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="actions" aria-labelledby="h-act">
+  <div class="wrap">
+    <p class="eyebrow">Five everyday actions</p>
+    <h2 id="h-act" class="glitch">Small things that remove barriers.</h2>
+    <div class="grid c3">
+      <div class="card act"><h3>Make documents accessible</h3><p>Use real headings and lists, readable contrast, and text that can be selected, not only scanned images. Check that links make sense on their own <a class="tag" href="#s4" aria-label="Source 4">[S4]</a>.</p></div>
+      <div class="card act"><h3>Write alt text</h3><p>Describe what an image is for, in a short sentence. Skip “image of”. Leave it empty if the image is purely decorative <a class="tag" href="#s5" aria-label="Source 5">[S5]</a>.</p></div>
+      <div class="card act"><h3>Offer help only when asked</h3><p>Ask “Would you like any help?” and wait. If the answer is no, that is the answer. Do not grab a wheelchair, a cane or an arm.</p></div>
+      <div class="card act"><h3>Clear the walkways</h3><p>Keep paths, ramps, lift doors and tactile paving free of bikes, boxes and parked vehicles. A blocked path is a barrier for many people.</p></div>
+      <div class="card act"><h3>Add captions</h3><p>Caption videos and live sessions. Captions help deaf and hard-of-hearing people, and anyone in a noisy room or learning a language <a class="tag" href="#s6" aria-label="Source 6">[S6]</a>.</p></div>
+    </div>
+    <div class="pledge" style="margin-top:28px">
+      <h3>Make it yours</h3>
+      <fieldset><legend>Which action will you take this week?</legend>
+        <label><input type="radio" name="pledge" value="make my documents accessible"> Make documents accessible</label>
+        <label><input type="radio" name="pledge" value="add alt text to every image I share"> Write alt text</label>
+        <label><input type="radio" name="pledge" value="offer help only when asked, and accept the answer"> Offer help only when asked</label>
+        <label><input type="radio" name="pledge" value="keep walkways and ramps clear"> Clear the walkways</label>
+        <label><input type="radio" name="pledge" value="add captions to the videos I share"> Add captions</label>
+      </fieldset>
+      <p id="pledgeOut" role="status">Choose an action to write your pledge.</p>
+    </div>
+  </div>
+</section>
+
+<section id="rights" aria-labelledby="h-rights">
+  <div class="wrap">
+    <p class="eyebrow">Rights in India</p>
+    <h2 id="h-rights" class="glitch">The law already says this.</h2>
+    <div class="grid c2">
+      <div class="card"><h3>The RPwD Act, 2016</h3>
+        <p>The Rights of Persons with Disabilities Act, 2016 is India’s main disability rights law. It was enacted to give effect to the UN Convention on the Rights of Persons with Disabilities <a class="tag" href="#s3" aria-label="Source 3">[S3]</a>.</p>
+        <p>Among other things, it deals with equality and non-discrimination, accessibility (Section 40 is headed “Accessibility”), and reasonable accommodation, meaning suitable adjustments so that a person can take part on an equal basis <a class="tag" href="#s3" aria-label="Source 3">[S3]</a>.</p></div>
+      <div class="card"><h3>Where to read and ask</h3>
+        <p>Read the Act itself on India Code <a class="tag" href="#s3" aria-label="Source 3">[S3]</a>. The Department of Empowerment of Persons with Disabilities publishes official information and schemes <a class="tag" href="#s8" aria-label="Source 8">[S8]</a>.</p>
+        <p>This page gives general awareness, not legal advice. We do not quote prevalence figures because we have not sourced them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="glossary" aria-labelledby="h-gl">
+  <div class="wrap">
+    <p class="eyebrow">Glossary</p>
+    <h2 id="h-gl" class="glitch">Plain-language terms.</h2>
+    <dl>
+      <dt>Accessibility</dt><dd>Designing places, products and information so that as many people as possible can use them.</dd>
+      <dt>Alt text</dt><dd>A short written description of an image, read aloud by screen readers <a class="tag" href="#s5" aria-label="Source 5">[S5]</a>.</dd>
+      <dt>Assistive technology</dt><dd>Tools that help a person do a task, such as screen readers, hearing aids, switches or magnifiers.</dd>
+      <dt>Barrier</dt><dd>Anything in an environment, attitude or system that makes taking part harder for some people <a class="tag" href="#s2" aria-label="Source 2">[S2]</a>.</dd>
+      <dt>Captions</dt><dd>Text of speech and important sounds, shown in time with a video <a class="tag" href="#s6" aria-label="Source 6">[S6]</a>.</dd>
+      <dt>Focus order</dt><dd>The order in which controls receive keyboard focus as you press Tab <a class="tag" href="#s4" aria-label="Source 4">[S4]</a>.</dd>
+      <dt>Reasonable accommodation</dt><dd>A suitable adjustment that lets a person take part on an equal basis, without imposing a disproportionate burden <a class="tag" href="#s3" aria-label="Source 3">[S3]</a>.</dd>
+      <dt>Screen reader</dt><dd>Software that reads on-screen content aloud or sends it to a braille display, in the order the page is built.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="sources" aria-labelledby="h-src">
+  <div class="wrap">
+    <p class="eyebrow">Sources</p>
+    <h2 id="h-src" class="glitch">Where the facts come from.</h2>
+    <ol class="src">
+      <li id="s1">[S1] United Nations DESA, <a href="https://social.desa.un.org/issues/disability/international-day-of-persons-with-disabilities-3-december">International Day of Persons with Disabilities, 3 December</a>.</li>
+      <li id="s2">[S2] UN, <a href="https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-persons-disabilities">Convention on the Rights of Persons with Disabilities</a> (preamble and Article 9, accessibility).</li>
+      <li id="s3">[S3] India Code, <a href="https://indiacode.nic.in/bitstream/123456789/15939/1/the_rights_of_persons_with_disabilities_act%2C_2016.pdf">The Rights of Persons with Disabilities Act, 2016 (official text, PDF)</a>.</li>
+      <li id="s4">[S4] W3C, <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2</a>: contrast (1.4.3), use of colour (1.4.1), focus order (2.4.3), focus visible (2.4.7), target size (2.5.8), meaningful sequence (1.3.2).</li>
+      <li id="s5">[S5] W3C WAI, <a href="https://www.w3.org/WAI/tutorials/images/">Images tutorial (alt text)</a>.</li>
+      <li id="s6">[S6] W3C WAI, <a href="https://www.w3.org/WAI/media/av/captions/">Captions and subtitles</a>.</li>
+      <li id="s7">[S7] United Nations, <a href="https://www.ungeneva.org/en/about/accessibility/disability-inclusive-language">Disability-inclusive language guidelines</a>.</li>
+      <li id="s8">[S8] Government of India, <a href="https://disabilityaffairs.gov.in/">Department of Empowerment of Persons with Disabilities</a>.</li>
+    </ol>
+    <p>All text, SVG and CSS art on this page are original. Timetable, map, form and event page are invented examples. No photographs are used.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Educational awareness only.</strong></p>
+    <p>Built by [student name], SSN College of Engineering, for SSN YRC Mega Online Activity 2026</p>
+    <p>Please have this content reviewed by a person with lived experience or the college’s disability support office before wider use.</p>
+    <p><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<noscript><div class="wrap"><p>The five experiences need JavaScript. The language guide, actions, rights, glossary and sources below work without it.</p></div></noscript>
+
+<script>
+(function(){
+'use strict';
+var root=document.documentElement,
+    rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,
+    fxBtn=document.getElementById('fxAll');
+
+/* global effects switch */
+function setFx(off){
+  root.classList.toggle('no-fx',off);
+  fxBtn.textContent=off?'Turn effects back on':'Turn off all effects';
+  if(off){Object.keys(exps).forEach(function(k){exps[k].set('off');});}
+  document.querySelectorAll('.glitch').forEach(function(g){g.classList.remove('run');});
+  var art=document.getElementById('heroArt');if(off)art.classList.add('resolved');
+}
+fxBtn.addEventListener('click',function(){setFx(!root.classList.contains('no-fx'));});
+
+/* glitch headings resolve once when they scroll into view */
+var gl=document.querySelectorAll('.glitch');
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){if(!root.classList.contains('no-fx'))e.target.classList.add('run');io.unobserve(e.target);}
+  });},{threshold:.4});
+  gl.forEach(function(g){io.observe(g);});
+}
+var art=document.getElementById('heroArt');
+if(rm){art.classList.add('resolved');}else{setTimeout(function(){art.classList.add('resolved');},500);}
+
+/* progress */
+var doneSet={};
+function done(id){
+  if(doneSet[id])return;doneSet[id]=1;
+  var n=Object.keys(doneSet).length;
+  document.getElementById('progTxt').textContent=n+' of 5 tasks completed';
+  document.querySelectorAll('.pips li').forEach(function(li,i){li.classList.toggle('on',i<n);});
+  if(n===5){document.getElementById('finale').hidden=false;}
+}
+
+/* generic before/after state per experience: off | on | fixed */
+var exps={};
+document.querySelectorAll('.exp').forEach(function(a){
+  var api={el:a,state:'off',hooks:[],
+    set:function(s){
+      this.state=s;a.dataset.s=s;
+      a.querySelectorAll('.ctrls [data-state]').forEach(function(b){
+        if(b.dataset.state!=='off')b.setAttribute('aria-pressed',String(b.dataset.state===s));
+      });
+      a.querySelector('.status').textContent=s==='on'?'Barrier on.':s==='fixed'?'Barrier removed.':'Effect off.';
+      this.hooks.forEach(function(h){h(s);});
+    },
+    on:function(h){this.hooks.push(h);}
+  };
+  a.dataset.s='off';
+  a.querySelectorAll('.ctrls [data-state]').forEach(function(b){
+    b.addEventListener('click',function(){api.set(b.dataset.state);});
+  });
+  exps[a.dataset.exp]=api;
+});
+
+/* pledge */
+document.querySelectorAll('input[name=pledge]').forEach(function(r){
+  r.addEventListener('change',function(){
+    document.getElementById('pledgeOut').textContent='My pledge: this week I will '+r.value+'. Barriers are designed, so I can help redesign them.';
+  });
+});
+
+/* 1 · low vision */
+(function(){
+  var x=exps.lowvision,a=x.el,card=a.querySelector('#lvCard'),ex=a.querySelector('#lvExtra'),
+      bl=a.querySelector('#lvBlur'),co=a.querySelector('#lvCon'),fb=a.querySelector('#lvFb');
+  function apply(){
+    card.style.setProperty('--blur',bl.value+'px');card.style.setProperty('--con',co.value/100);
+    a.querySelector('#lvBlurO').textContent=bl.value;a.querySelector('#lvConO').textContent=co.value;
+  }
+  bl.addEventListener('input',apply);co.addEventListener('input',apply);apply();
+  x.on(function(s){ex.hidden=s!=='on';fb.textContent='';});
+  a.querySelectorAll('[data-ans]').forEach(function(b){b.addEventListener('click',function(){
+    if(b.dataset.ans==='10:45'){
+      fb.textContent=x.state==='off'?'Correct, 10:45. Now press “Barrier on” and try again.':'Correct: route 42 leaves at 10:45.';
+      if(x.state!=='off')done('lv');
+    }else{fb.textContent='Not quite. Look for route 42, not 42A or another route. Try again.';}
+  });});
+})();
+
+/* 2 · colour vision */
+(function(){
+  var x=exps.colour,a=x.el,wrap=a.querySelector('#cvWrap'),sel=a.querySelector('#cvSel'),
+      ex=a.querySelector('#cvExtra'),fb=a.querySelector('#cvFb');
+  function filt(){wrap.style.filter=(x.state==='off'||!sel.value)?'':'url(#f-'+sel.value+')';}
+  sel.addEventListener('change',filt);
+  x.on(function(s){ex.hidden=s==='off';filt();fb.textContent='';});
+  a.querySelectorAll('[data-ans]').forEach(function(b){b.addEventListener('click',function(){
+    if(b.dataset.ans==='A'){
+      fb.textContent=x.state==='off'?'Correct, line A. Now press “Barrier on”.':'Correct: line A is the red line.'+(x.state==='fixed'?' The labels and patterns made it certain.':'');
+      if(x.state!=='off')done('cv');
+    }else{fb.textContent=x.state==='fixed'?'Not that one. Read the labels: “A Red”.':'Not that one. Are you sure it is red? Try again, or press “Barrier removed”.';}
+  });});
+})();
+
+/* 3 · keyboard only */
+(function(){
+  var x=exps.keyboard,a=x.el,blk=a.querySelector('#kbBlock'),chk=a.querySelector('#kbBlockChk'),
+      ex=a.querySelector('#kbExtra'),fb=a.querySelector('#kbFb'),form=a.querySelector('#kbForm');
+  function upd(){blk.hidden=!(x.state!=='off'&&chk.checked);}
+  chk.addEventListener('change',upd);
+  x.on(function(s){ex.hidden=s==='off';upd();fb.textContent='';});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var miss=[];
+    if(!a.querySelector('#kbName').value.trim())miss.push('name');
+    if(!/\S+@\S+\.\S+/.test(a.querySelector('#kbMail').value))miss.push('a valid email');
+    if(!a.querySelector('#kbYear').value)miss.push('year of study');
+    if(!a.querySelector('#kbOk').checked)miss.push('the agreement box');
+    if(miss.length){fb.textContent='Still needed: '+miss.join(', ')+'.';return;}
+    fb.textContent='Signed up (practice only, nothing was sent). '+(x.state==='off'?'Now try it with “Barrier on”.':'Well done.');
+    if(x.state!=='off')done('kb');
+  });
+})();
+
+/* 4 · hand tremor */
+(function(){
+  var x=exps.tremor,a=x.el,arena=a.querySelector('#trArena'),ghost=a.querySelector('#trGhost'),
+      save=a.querySelector('#trSave'),cancel=a.querySelector('#trCancel'),score=a.querySelector('#trScore'),
+      hits=0,miss=0,nx=0,ny=0,tx=0,ty=0,last=0,raf=0,px=0,py=0,AMP=16,hideT=0;
+  function active(){return x.state!=='off';}
+  function show(){
+    score.textContent=hits>=3?'Done: 3 saves with '+miss+' miss'+(miss===1?'':'es')+'.':'Saves '+hits+' of 3 · Misses '+miss;
+  }
+  function place(){
+    var r=arena.getBoundingClientRect();
+    ghost.style.left=(px+nx-r.left)+'px';ghost.style.top=(py+ny-r.top)+'px';
+  }
+  function loop(t){
+    if(t-last>140){tx=(Math.random()*2-1)*AMP;ty=(Math.random()*2-1)*AMP;last=t;}
+    nx+=(tx-nx)*.25;ny+=(ty-ny)*.25;place();raf=requestAnimationFrame(loop);
+  }
+  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;ghost.hidden=true;}
+  function hit(gx,gy){
+    var pad=x.state==='fixed'?16:0,best=null,bd=1e9;
+    [save,cancel].forEach(function(b){
+      var r=b.getBoundingClientRect(),
+          dx=Math.max(r.left-pad-gx,0,gx-(r.right+pad)),dy=Math.max(r.top-pad-gy,0,gy-(r.bottom+pad));
+      if(dx===0&&dy===0){var d=Math.hypot(gx-(r.left+r.width/2),gy-(r.top+r.height/2));if(d<bd){bd=d;best=b;}}
+    });
+    return best;
+  }
+  function register(b){
+    if(b===save){if(hits<3)hits++;if(hits>=3&&x.state!=='off')done('tr');}
+    else miss++;
+    show();
+  }
+  arena.addEventListener('pointermove',function(e){
+    if(!active()||e.pointerType==='touch')return;
+    px=e.clientX;py=e.clientY;ghost.hidden=false;if(!raf)raf=requestAnimationFrame(loop);
+  });
+  arena.addEventListener('pointerleave',function(){stop();});
+  arena.addEventListener('pointerdown',function(e){
+    if(!active())return;
+    e.preventDefault();
+    px=e.clientX;py=e.clientY;
+    if(!raf){nx=(Math.random()*2-1)*AMP;ny=(Math.random()*2-1)*AMP;}
+    ghost.hidden=false;place();
+    if(e.pointerType==='touch'){clearTimeout(hideT);hideT=setTimeout(function(){if(!raf)ghost.hidden=true;},700);}
+    register(hit(px+nx,py+ny));
+  });
+  [save,cancel].forEach(function(b){b.addEventListener('click',function(e){
+    if(!active()){register(b);return;}
+    if(e.detail===0)register(b);   /* keyboard activation; pointer clicks are routed through the wobble above */
+  });});
+  a.querySelector('#trReset').addEventListener('click',function(){hits=0;miss=0;show();});
+  x.on(function(){hits=0;miss=0;show();stop();});
+})();
+
+/* 5 · screen-reader reading order */
+(function(){
+  var x=exps.reader,a=x.el,mock=a.querySelector('#srMock'),list=a.querySelector('#srList'),
+      stat=a.querySelector('#srStat'),stepBtn=a.querySelector('#srStep'),si=0;
+  var poster='<svg viewBox="0 0 220 90" width="220" height="90" focusable="false"><rect width="220" height="90" rx="8" fill="#0a0a0a"/><circle cx="52" cy="45" r="30" fill="#d4ff00"/><circle cx="52" cy="45" r="8" fill="#0a0a0a"/><circle cx="52" cy="26" r="5" fill="#0a0a0a"/><circle cx="52" cy="64" r="5" fill="#0a0a0a"/><circle cx="33" cy="45" r="5" fill="#0a0a0a"/><circle cx="71" cy="45" r="5" fill="#0a0a0a"/><rect x="100" y="30" width="96" height="10" fill="#fff"/><rect x="100" y="50" width="70" height="10" fill="#8a8a8a"/></svg>';
+  function items(good){return {
+    h:{v:1,html:'<p class="mk-h">Campus Film Night</p>',sr:'Heading level 2: Campus Film Night'},
+    img:{v:2,html:poster,sr:good?'Image: poster with a film reel beside the title “Campus Film Night”':'Image: poster_final_v3.png (no description)'},
+    p:{v:3,html:'<p>Friday 12 December, 6 pm, Seminar Hall B. Captions on. Step-free entry.</p>',sr:'Friday 12 December, 6 pm, Seminar Hall B. Captions on. Step-free entry.'},
+    btn:{v:4,html:'<span class="mk-btn">'+(good?'Register':'Click here')+'</span>',sr:good?'Button: Register for Campus Film Night':'Button: Click here'},
+    lk:{v:5,html:'<span class="mk-link">'+(good?'Access and captions details':'here')+'</span>',sr:good?'Link: Access and captions details':'Link: here'}
+  };}
+  function render(){
+    var s=x.state,good=s!=='on',it=items(good),order=good?['h','img','p','btn','lk']:['lk','btn','p','img','h'];
+    mock.innerHTML='';list.innerHTML='';si=0;
+    order.forEach(function(k){
+      var d=document.createElement('div');d.style.order=it[k].v;d.innerHTML=it[k].html;mock.appendChild(d);
+      if(s!=='off'){var li=document.createElement('li');li.textContent=it[k].sr;list.appendChild(li);}
+    });
+    if(s==='off'){
+      list.innerHTML='<li>Press “Barrier on” or “Barrier removed” to see the announcements.</li>';stat.textContent='';
+    }else{
+      stat.textContent='You learn which event this is at item '+(order.indexOf('h')+1)+' of 5.';
+    }
+  }
+  x.on(render);render();
+  stepBtn.addEventListener('click',function(){
+    if(x.state==='off'){stat.textContent='Turn on a state first: press “Barrier on” or “Barrier removed”.';return;}
+    var lis=list.children,mk=mock.children;
+    Array.prototype.forEach.call(lis,function(l){l.classList.remove('on-step');});
+    Array.prototype.forEach.call(mk,function(m){m.classList.remove('on-step');});
+    lis[si].classList.add('on-step');mk[si].classList.add('on-step');
+    si++;
+    if(si>=lis.length){si=0;done('sr');}
+  });
+})();
+})();
+</script>
+</body>
+</html>
