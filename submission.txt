@@ -5,7 +5,7 @@ Dear YRC Tech Team,
 
 Please find my submission for the Website Development activity.
 
-Name: [Your name]
+Name: Vignesh
 Digital ID register number: [Register number]
 Department and year: [Department, year]
 Project title: [Project title, e.g. See It Differently]
@@ -16,4 +16,4 @@ About the project: a single-page awareness website for International Day of Pers
 Educational awareness only. The content should be reviewed by a person with lived experience or the college's disability support office before wider use.
 
 Regards,
-[Your name]
+Vignesh
